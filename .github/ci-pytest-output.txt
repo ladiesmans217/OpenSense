@@ -1,0 +1,20 @@
+......................F................................................. [ 63%]
+..........................................                               [100%]
+=================================== FAILURES ===================================
+_____________________ test_greetings_get_friendly_replies ______________________
+
+    def test_greetings_get_friendly_replies():
+        captured = []
+        bot = _bot()
+        bot.send = lambda cid, text, buttons=None, rich=False: captured.append(text)
+        for hello in ["hi", "hello!", "NAMASTE", "hey there"]:
+            bot.dispatch({"message": {"chat": {"id": 1}, "from": {"id": 7}, "text": hello}})
+>       assert any("radar" in t or "control plane" in t for t in captured)
+E       assert False
+E        +  where False = any(<generator object test_greetings_get_friendly_replies.<locals>.<genexpr> at 0x75a6a5e99970>)
+
+tests/test_control_plane.py:174: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_control_plane.py::test_greetings_get_friendly_replies - assert False
+ +  where False = any(<generator object test_greetings_get_friendly_replies.<locals>.<genexpr> at 0x75a6a5e99970>)
+1 failed, 113 passed in 0.48s
