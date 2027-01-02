@@ -1,0 +1,67 @@
+........................................................................ [ 63%]
+.FF.......................................                               [100%]
+=================================== FAILURES ===================================
+____________________ test_parse_deadline[15 Sep-2026-09-15] ____________________
+
+raw = '15 Sep', expected = '2026-09-15'
+
+    @pytest.mark.parametrize("raw,expected", [
+        ("2026-09-15", "2026-09-15"),
+        ("2026-09-15T23:59:59Z", "2026-09-15"),
+        ("15 September 2026", "2026-09-15"),
+        ("15 Sep", f"2026-09-15"[:4] + "-09-15"),
+        ("August 30, 8:00 PM London time", "2026-08-30"),
+        ("Sept 3rd 2026", "2026-09-03"),
+        ("", ""),
+        ("rolling basis", ""),
+        (None, ""),
+    ])
+    def test_parse_deadline(raw, expected):
+>       assert parse_deadline(raw) == expected
+E       AssertionError: assert '2027-09-15' == '2026-09-15'
+E         
+E         - 2026-09-15
+E         ?    ^
+E         + 2027-09-15
+E         ?    ^
+
+tests/test_normalize.py:30: AssertionError
+________ test_parse_deadline[August 30, 8:00 PM London time-2026-08-30] ________
+
+raw = 'August 30, 8:00 PM London time', expected = '2026-08-30'
+
+    @pytest.mark.parametrize("raw,expected", [
+        ("2026-09-15", "2026-09-15"),
+        ("2026-09-15T23:59:59Z", "2026-09-15"),
+        ("15 September 2026", "2026-09-15"),
+        ("15 Sep", f"2026-09-15"[:4] + "-09-15"),
+        ("August 30, 8:00 PM London time", "2026-08-30"),
+        ("Sept 3rd 2026", "2026-09-03"),
+        ("", ""),
+        ("rolling basis", ""),
+        (None, ""),
+    ])
+    def test_parse_deadline(raw, expected):
+>       assert parse_deadline(raw) == expected
+E       AssertionError: assert '2027-08-30' == '2026-08-30'
+E         
+E         - 2026-08-30
+E         ?    ^
+E         + 2027-08-30
+E         ?    ^
+
+tests/test_normalize.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_normalize.py::test_parse_deadline[15 Sep-2026-09-15] - AssertionError: assert '2027-09-15' == '2026-09-15'
+  
+  - 2026-09-15
+  ?    ^
+  + 2027-09-15
+  ?    ^
+FAILED tests/test_normalize.py::test_parse_deadline[August 30, 8:00 PM London time-2026-08-30] - AssertionError: assert '2027-08-30' == '2026-08-30'
+  
+  - 2026-08-30
+  ?    ^
+  + 2027-08-30
+  ?    ^
+2 failed, 112 passed in 0.40s
